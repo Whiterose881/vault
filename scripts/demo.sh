@@ -1,14 +1,12 @@
  
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
 make -s
 
 ./bin/knockd -c config/vaultgate.conf 127.0.0.1 &
 KP=$!
 trap 'kill "$KP" 2>/dev/null || true' EXIT
 sleep 0.6
-
 echo
 echo "=== knocking: 10042 10017 10073 10001 (udp, loopback) ==="
 ./bin/knock 127.0.0.1 10042 10017 10073 10001
