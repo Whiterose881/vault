@@ -14,7 +14,6 @@ void gg_log(const char *fmt, ...)
     strftime(ts, sizeof ts, "%H:%M:%S", &tmv);
 
     va_list ap;
-    fprintf(stderr, "[%s] ", ts);
     va_start(ap, fmt);
     vfprintf(stderr, fmt, ap);
     va_end(ap);
@@ -24,6 +23,8 @@ void gg_log(const char *fmt, ...)
 
 static char *trim(char *s)
 {
+    if ( s == NULL )
+        return (NULL)
     while (*s == ' ' || *s == '\t')
         s++;
     char *end = s + strlen(s);
@@ -70,7 +71,7 @@ int gg_config_load(const char *path, gg_config_t *cfg)
         if (strcmp(key, "bind_ip") == 0)
             snprintf(cfg->bind_ip, sizeof cfg->bind_ip, "%s", val);
         else if (strcmp(key, "window_base") == 0)
-            cfg->window_base  = sane(atoi(val), 1, 60000, 10000);
+            cfg->window_base  = sane(atoi(val), 1, 61000, 10000);
         else if (strcmp(key, "window_size") == 0)
             cfg->window_size  = sane(atoi(val), 1, 900, 128);
         else if (strcmp(key, "hidden_port") == 0)
